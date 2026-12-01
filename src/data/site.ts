@@ -138,6 +138,17 @@ export const projects: Project[] = [
     hasEnglish: true,
     status: "published",
   },
+  {
+    slug: "recanto-aurora",
+    name: "Recanto Aurora",
+    description: {
+      pt: "Espaço de eventos · galeria e consulta de data",
+      en: "Event venue · photo gallery and date inquiry",
+    },
+    url: "https://recanto-aurora.vercel.app",
+    image: "/projects/recanto-aurora.webp",
+    status: "published",
+  },
   // Exemplo de projeto ainda não pronto (aparece com selo "Em breve" se showComingSoon = true):
   // { slug: "clinica", name: "Clínica", description: { pt: "Saúde · agendamento", en: "Healthcare · booking" },
   //   url: "", image: "", status: "coming-soon", placeholderColor: "#E6ECF5" },
