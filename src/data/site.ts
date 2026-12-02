@@ -152,6 +152,17 @@ export const projects: Project[] = [
     image: "/projects/recanto-aurora.webp",
     status: "published",
   },
+  {
+    slug: "atelier-mares",
+    name: "Atelier Marés",
+    description: {
+      pt: "Arquitetura e interiores · portfólio de projetos",
+      en: "Architecture and interiors · project portfolio",
+    },
+    url: "https://atelier-mares.vercel.app",
+    image: "/projects/atelier-mares.webp",
+    status: "published",
+  },
   // Exemplo de projeto ainda não pronto (aparece com selo "Em breve" se showComingSoon = true):
   // { slug: "clinica", name: "Clínica", description: { pt: "Saúde · agendamento", en: "Healthcare · booking" },
   //   url: "", image: "", status: "coming-soon", placeholderColor: "#E6ECF5" },
