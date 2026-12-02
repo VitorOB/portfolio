@@ -5,6 +5,7 @@ import { Projects } from "./sections/Projects";
 import { HowItWorks } from "./sections/HowItWorks";
 import { Guarantee } from "./sections/Guarantee";
 import { Pricing } from "./sections/Pricing";
+import { About } from "./sections/About";
 import { Faq } from "./sections/Faq";
 import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
@@ -28,6 +29,7 @@ export default function App() {
         <Projects />
         <HowItWorks />
         <Guarantee />
+        <About />
         {showPricing && <Pricing />}
         <Faq />
         <Contact />

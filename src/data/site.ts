@@ -21,7 +21,7 @@ export const owner = {
     en: "Hi Vitor! I saw your portfolio and I'd like to know more about a website for my business.",
   } satisfies Localized,
   /** URL completa do perfil (ex.: https://instagram.com/usuario). Vazio = link escondido. */
-  instagram: "",
+  instagram: "https://www.instagram.com/vitorotavio.web/",
   /** E-mail de contato. Vazio = link escondido e a versão em inglês usa o WhatsApp. */
   email: "vitor.otavio15@gmail.com",
   /** Assunto e texto que já vêm escritos ao abrir o e-mail, no idioma da página. */
@@ -40,6 +40,10 @@ export const owner = {
   primaryContact: { pt: "whatsapp", en: "email" } satisfies Record<Lang, ContactChannel>,
   /** Endereço público deste portfólio, sem barra no final (ex.: https://portfolio.vitorotavio.workers.dev). Usado no Open Graph, nos links de idioma e no JSON-LD. */
   siteUrl: "https://portfolio.vitorotavio.workers.dev",
+  /** Número como aparece escrito na página. */
+  whatsappDisplay: "+55 31 99362-8211",
+  /** @ do Instagram como aparece escrito na página. */
+  instagramHandle: "@vitorotavio.web",
 };
 
 export const seo = {
@@ -83,7 +87,6 @@ export const projects: Project[] = [
     description: { pt: "Padaria · site institucional", en: "Bakery · business website" },
     url: "https://forno-e-grao.vercel.app",
     image: "/projects/forno-e-grao.webp",
-    badge: { pt: "PageSpeed 98 · Acessibilidade 100", en: "PageSpeed 98 · Accessibility 100" },
     hasEnglish: true,
     status: "published",
   },
@@ -120,7 +123,7 @@ export const projects: Project[] = [
   {
     slug: "confeitaria-lucrativa",
     name: "Confeitaria Lucrativa",
-    description: { pt: "Curso online · landing page de vendas", en: "Online course · sales landing page" },
+    description: { pt: "Curso online · página de vendas", en: "Online course · sales page" },
     url: "https://confeitaria-lucrativa-five.vercel.app",
     image: "/projects/confeitaria-lucrativa.webp",
     hasEnglish: true,
@@ -176,10 +179,17 @@ export interface PricingPlan {
   features: Record<Lang, string[]>;
   /** Mensagem que já vem escrita ao tocar em "Quero este" (WhatsApp em PT, e-mail em EN). */
   message: Localized;
+  /** Linha de parcelamento abaixo do preço (vazia = não aparece). */
+  installments?: Localized;
+  /** true = serviço opcional que se soma a um plano (aparece como faixa, sem botão próprio). */
+  addon?: boolean;
 }
 
+/** Quantos itens de cada plano aparecem antes do "ver tudo que vem incluso". */
+export const featuresShown = 5;
+
 /** Texto do selo do cartão em destaque. */
-export const highlightLabel: Localized = { pt: "Mais escolhido", en: "Most popular" };
+export const highlightLabel: Localized = { pt: "Recomendado", en: "Recommended" };
 
 export const pricing: PricingPlan[] = [
   {
@@ -187,32 +197,33 @@ export const pricing: PricingPlan[] = [
     name: { pt: "Site para o seu negócio", en: "Business website" },
     price: { pt: "R$ 497", en: "$290" },
     note: {
-      pt: "Pagamento único · Pix ou até 12x no cartão",
+      pt: "Pagamento único · Pix ou cartão",
       en: "One-time payment · card, PayPal or bank transfer",
     },
+    installments: { pt: "ou 3x de R$ 165,67 sem juros", en: "" },
     highlight: true,
     features: {
       pt: [
         "Textos escritos para você",
-        "Layout com as cores do seu negócio",
-        "Versão para celular, tablet e computador",
         "Botão de WhatsApp com mensagem pronta",
         "Serviços, horários, endereço e mapa",
-        "Preparado para aparecer no Google",
-        "Imagem de compartilhamento para WhatsApp e redes",
         "Domínio .com.br no seu nome, 1º ano incluso",
         "2 rodadas de ajustes",
+        "Layout com as cores do seu negócio",
+        "Funciona no celular, tablet e computador",
+        "Preparado para aparecer no Google",
+        "Imagem bonita ao compartilhar o link no WhatsApp",
       ],
       en: [
         "Copy written for you",
-        "Layout in your brand colors",
-        "Works on phone, tablet and desktop",
         "Contact buttons (WhatsApp, phone or email)",
         "Services, hours, address and map",
-        "Ready to show up on Google",
-        "Share image for WhatsApp and social media",
         "Domain in your name, 1st year included",
         "2 rounds of revisions",
+        "Layout in your brand colors",
+        "Works on phone, tablet and desktop",
+        "Ready to show up on Google",
+        "A good-looking preview when your link is shared",
       ],
     },
     message: {
@@ -222,12 +233,13 @@ export const pricing: PricingPlan[] = [
   },
   {
     id: "landing",
-    name: { pt: "Landing page de vendas", en: "Sales landing page" },
+    name: { pt: "Página de vendas", en: "Sales page" },
     price: { pt: "R$ 697", en: "$390" },
     note: {
-      pt: "Pagamento único · Pix ou até 12x no cartão",
+      pt: "Pagamento único · Pix ou cartão",
       en: "One-time payment · card, PayPal or bank transfer",
     },
+    installments: { pt: "ou 3x de R$ 232,33 sem juros", en: "" },
     features: {
       pt: [
         "Página focada em vender um produto, serviço ou promoção",
@@ -247,15 +259,19 @@ export const pricing: PricingPlan[] = [
       ],
     },
     message: {
-      pt: "Olá, Vitor! Vi seu portfólio e quero saber mais sobre a Landing page de vendas.",
-      en: "Hi Vitor! I saw your portfolio and I'd like to know more about the Sales landing page.",
+      pt: "Olá, Vitor! Vi seu portfólio e quero saber mais sobre a Página de vendas.",
+      en: "Hi Vitor! I saw your portfolio and I'd like to know more about the Sales page.",
     },
   },
   {
     id: "plano",
-    name: { pt: "Plano mensal", en: "Monthly plan" },
+    name: { pt: "Manutenção mensal (opcional)", en: "Monthly care plan (optional)" },
     price: { pt: "R$ 49/mês", en: "$29/month" },
-    note: { pt: "Sem fidelidade · cancele quando quiser", en: "No commitment · cancel anytime" },
+    note: {
+      pt: "Soma a qualquer um dos dois · sem fidelidade, cancele quando quiser. Sem a manutenção, você recebe os arquivos do site e eu ajudo a publicar numa hospedagem sua.",
+      en: "Adds on to either one · no commitment, cancel anytime. Without it, you get the website files and I help you put them on your own hosting.",
+    },
+    addon: true,
     features: {
       pt: [
         "Hospedagem do site",
@@ -281,7 +297,7 @@ export const pricing: PricingPlan[] = [
 /* Dúvidas frequentes (seção "Dúvidas" e JSON-LD FAQPage em português)  */
 /* ------------------------------------------------------------------ */
 
-export const faq: { question: Localized; answer: Localized }[] = [
+export const faq: { id?: string; question: Localized; answer: Localized }[] = [
   {
     question: { pt: "Preciso entender de site ou tecnologia?", en: "Do I need to know anything about websites or tech?" },
     answer: {
@@ -299,36 +315,44 @@ export const faq: { question: Localized; answer: Localized }[] = [
   {
     question: { pt: "O domínio .com.br está incluso?", en: "Is the domain included?" },
     answer: {
-      pt: "Sim. O primeiro ano já está no preço. Eu registro e configuro, e o domínio fica no seu nome e CPF/CNPJ, então é seu de verdade. A partir do 2º ano, a renovação (cerca de R$ 40 por ano) está inclusa no plano mensal ou você paga direto.",
+      pt: "Sim. O primeiro ano já está no preço. Eu registro e configuro, e o domínio fica no seu nome e CPF/CNPJ, então é seu de verdade. A partir do 2º ano, a renovação (cerca de R$ 40 por ano) está inclusa na manutenção mensal ou você paga direto.",
       en: "Yes. The first year is included in the price, with a .com or your country's ending. I register and set it up in your name, so it's truly yours. From the 2nd year on, the renewal (about $15 to $25 a year) is included in the monthly plan, or you pay it directly.",
     },
   },
   {
+    id: "faq-pagamento",
     question: { pt: "Como posso pagar?", en: "How can I pay?" },
     answer: {
-      pt: "À vista no Pix, em duas partes (metade para começar e metade na aprovação) ou em até 12x no cartão. Tudo fica registrado em contrato.",
-      en: "By card, PayPal or international bank transfer, in full or in two parts (half to start and half on approval). Prices are in US dollars, and everything is set out in a contract.",
+      pt: "Você só paga depois de ver a prévia e aprovar. Aí pode ser à vista no Pix ou no cartão em até 3x sem juros (4x ou 5x com os juros do cartão). Tudo fica registrado em contrato.",
+      en: "You only pay after you see the preview and approve it. Then it's by card, PayPal or international bank transfer. Prices are in US dollars, and everything is set out in a contract.",
     },
   },
   {
-    question: { pt: "Sou obrigado a assinar o plano mensal?", en: "Do I have to sign up for the monthly plan?" },
+    question: { pt: "Sou obrigado a assinar a manutenção mensal?", en: "Do I have to sign up for the monthly plan?" },
     answer: {
       pt: "Não. Ele é opcional e sem fidelidade. Se cancelar, você recebe os arquivos do site e eu ajudo a transferir.",
       en: "No. It's optional, with no commitment. If you cancel, you get the website files and I help you move it.",
     },
   },
   {
-    question: { pt: "Já tenho Instagram. Por que preciso de um site?", en: "I already have Instagram. Why do I need a website?" },
+    question: { pt: "Posso mudar alguma coisa depois?", en: "Can I change things later?" },
     answer: {
-      pt: "O Instagram mostra seu dia a dia. O site é onde o cliente encontra tudo de uma vez quando pesquisa no Google: serviços, horários, endereço e contato.",
-      en: "Instagram shows your day-to-day. Your website is where customers find everything at once when they search on Google: services, hours, address and contact.",
+      pt: "Pode. Na manutenção mensal, até 2 alterações por mês estão inclusas. Mudanças maiores, como uma página nova, são orçadas à parte.",
+      en: "Yes. The monthly plan includes up to 2 changes a month. Bigger changes, like a new page, are quoted separately.",
     },
   },
   {
-    question: { pt: "Posso mudar alguma coisa depois?", en: "Can I change things later?" },
+    question: { pt: "E depois do primeiro ano?", en: "What happens after the first year?" },
     answer: {
-      pt: "Pode. No plano mensal, até 2 alterações por mês estão inclusas. Mudanças maiores, como uma página nova, são orçadas à parte.",
-      en: "Yes. The monthly plan includes up to 2 changes a month. Bigger changes, like a new page, are quoted separately.",
+      pt: "O site continua seu. A renovação do domínio custa cerca de R$ 40 por ano: está inclusa na manutenção mensal ou você paga direto. Sem a manutenção, você recebe os arquivos e eu ajudo a publicar numa hospedagem sua.",
+      en: "The website stays yours. The domain renewal costs about $15 to $25 a year: it's included in the monthly care plan, or you pay it directly. Without the plan, you get the files and I help you put them on your own hosting.",
+    },
+  },
+  {
+    question: { pt: "Quem vai fazer o meu site?", en: "Who will build my website?" },
+    answer: {
+      pt: "Eu mesmo, Vitor, de Minas Gerais. Desenvolvo sites desde 2023 e cuido de tudo do começo ao fim, falando direto com você pelo WhatsApp.",
+      en: "Me, Vitor, from Minas Gerais, Brazil. I've been building websites since 2023 and I handle everything from start to finish, talking to you directly. I work in English with clients anywhere (Brazil time, UTC−3).",
     },
   },
   {

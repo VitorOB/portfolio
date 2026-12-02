@@ -28,24 +28,28 @@ function Meta({
   description,
   badge,
   linked = false,
+  heading = true,
 }: {
   name: string;
   description: string;
   badge?: string;
   linked?: boolean;
+  /** false = o nome não entra na lista de títulos (cartão-convite, não é um projeto). */
+  heading?: boolean;
 }) {
+  const Name = heading ? "h3" : "p";
   return (
     <div className="flex flex-1 flex-col gap-1.5 pt-5">
       <div className="flex items-start justify-between gap-4">
-        <h3 className="h3 text-[1.75rem] md:text-[2.25rem]">{name}</h3>
+        <Name className="h3 text-[1.75rem] md:text-[2.25rem]">{name}</Name>
         {linked && (
           <ArrowUpRight aria-hidden="true" size={26} strokeWidth={1.75} className="arrow-out mt-1 shrink-0" />
         )}
       </div>
       <p className="text-muted">{description}</p>
       {badge && (
-        <p className="mt-1 inline-flex w-fit items-center gap-2 text-sm font-medium text-success">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
+        <p className="mt-1 inline-flex w-fit items-center gap-2 text-sm font-medium text-muted">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-muted" />
           {badge}
         </p>
       )}
@@ -56,7 +60,8 @@ function Meta({
 export function ProjectCard({ project }: { project: Project }) {
   const { lang, t } = useLang();
   const description = project.description[lang];
-  const badge = project.badge?.[lang];
+  // Na versão em inglês, avisa quando o site do projeto só existe em português.
+  const badge = project.badge?.[lang] ?? (lang === "en" && !project.hasEnglish ? t.projects.ptOnly : undefined);
 
   if (project.status === "coming-soon") {
     return (
@@ -138,7 +143,7 @@ export function YourBusinessCard() {
           <ArrowUpRight aria-hidden="true" size={20} className="arrow-out" />
         </span>
       </Thumb>
-      <Meta name={t.projects.nextTitle} description={t.projects.nextText} />
+      <Meta name={t.projects.nextTitle} description={t.projects.nextText} heading={false} />
       <span className="sr-only">{contact.channel === "email" ? t.opensEmail : t.newTabWhatsApp}</span>
     </a>
   );

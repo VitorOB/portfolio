@@ -21,12 +21,26 @@ const pt = {
   /** Botão de idioma: mostra o idioma de destino. */
   langSwitch: { short: "EN", label: "View in English", target: "en" as Lang },
   cta: "Quero meu site",
+  /** Rótulo curto do botão de contato no cabeçalho do celular, por canal. */
+  ctaShort: { whatsapp: "WhatsApp", email: "E-mail" },
   hero: {
-    eyebrow: "Criação de sites profissionais",
     /** Uma frase por linha: cada uma entra separada na abertura da página. */
     title: ["Seu cliente procurou no Google.", "Encontrou você ou o concorrente?"],
-    text: "Crio sites profissionais que passam confiança, abrem rápido no celular e levam o cliente direto para o seu WhatsApp. Para negócios de qualquer segmento.",
+    text: "Crio sites que passam confiança, abrem rápido no celular e levam o cliente direto para o seu WhatsApp. Para salões, restaurantes, lojas, clínicas e outros negócios locais.",
     secondary: "Ver projetos",
+    /** Fatos logo abaixo dos botões. */
+    facts: ["Pronto em até 7 dias", "A partir de R$ 497", "Você vê a prévia antes de pagar"],
+    /** Cena ao lado do título: a busca no Google em que o seu negócio aparece. */
+    scene: {
+      query: "padaria perto de mim",
+      resultUrl: "fornoegrao.com.br",
+      resultTitle: "Forno & Grão · Padaria artesanal",
+      resultText: "Aberto agora · fecha às 19h · Rua do Moinho, 48",
+      otherTitle: "Outra padaria",
+      otherText: "Sem site · só Instagram",
+      chat: "Oi! Vi o site de vocês. Ainda tem pão de fermentação natural hoje?",
+      chatFrom: "Novo cliente · pelo site",
+    },
   },
   why: {
     title: "Só o Instagram não é suficiente.",
@@ -52,6 +66,7 @@ const pt = {
     /** Textos das pequenas ilustrações de cada motivo (exemplos com os sites demonstrativos). */
     visual: {
       query: "padaria artesanal perto de mim",
+      resultUrl: "fornoegrao.com.br",
       resultTitle: "Forno & Grão · Padaria artesanal",
       resultText: "Pães de fermentação natural, doces de vitrine e café especial.",
       infoTitle: "Studio Lírio",
@@ -68,7 +83,9 @@ const pt = {
   projects: {
     title: "Projetos",
     text: "Cada negócio tem um público diferente. Por isso, cada site tem uma identidade própria.",
-    note: "Sites demonstrativos · clique para abrir",
+    note: "Sites de demonstração que criei para mostrar como ficaria no seu segmento.",
+    swipeHint: "Deslize para ver os outros",
+    ptOnly: "",
     listLabel: "Lista de projetos",
     prev: "Projetos anteriores",
     next: "Próximos projetos",
@@ -78,8 +95,8 @@ const pt = {
     thumbAlt: (name: string) => `Página inicial do site ${name}`,
     yourBusiness: "O seu negócio aqui",
     quote: "Pedir orçamento",
-    nextTitle: "Próximo projeto",
-    nextText: "Qualquer segmento, qualquer lugar",
+    nextTitle: "O seu pode ser o próximo",
+    nextText: "Qualquer segmento, de qualquer lugar do Brasil",
   },
   how: {
     title: "Como funciona",
@@ -105,7 +122,20 @@ const pt = {
   },
   guarantee: {
     title: "Você vê o site pronto antes de fechar.",
-    text: "Monto uma prévia do seu site sem compromisso. Se não gostar, você não paga nada.",
+    text: "Monto uma prévia do seu site sem compromisso. Você só paga depois de aprovar. Se não gostar, não paga nada.",
+  },
+  about: {
+    title: "Quem faz o seu site",
+    paragraphs: [
+      "Sou o Vitor, de Minas Gerais. Desenvolvo sites desde 2023 e hoje me dedico a criar sites para pequenos negócios de todo o Brasil.",
+      "Eu mesmo faço tudo: escrevo os textos, monto o layout e coloco o site no ar. Você fala direto comigo, sem intermediário.",
+    ],
+    status: "Costuma responder rápido",
+    whatsappLabel: "WhatsApp",
+    instagramLabel: "Instagram",
+    emailLabel: "E-mail",
+    copy: "Copiar",
+    copied: "Copiado",
   },
   pricing: {
     title: "Preços",
@@ -113,20 +143,25 @@ const pt = {
     includes: "O que está incluso",
     button: "Quero este",
     note: "Não inclui loja virtual, sistema de agendamento, área de login ou fotografia profissional. Se precisar, peça um orçamento.",
+    guarantee: "Você vê a prévia antes de pagar qualquer coisa.",
+    seeAll: "Ver tudo que vem incluso",
+    addonIncludes: "Inclui",
+    faqLink: "Dúvidas sobre pagamento?",
   },
   faq: {
     title: "Dúvidas frequentes",
   },
   contact: {
     title: "Pronto para ser encontrado?",
-    text: "Me conte sobre o seu negócio. Eu monto uma prévia sem compromisso.",
+    text: "Me chama no WhatsApp e me conta sobre o seu negócio. Eu respondo, faço algumas perguntas e em até 7 dias você recebe a prévia, sem compromisso.",
     buttonWhatsApp: "Falar no WhatsApp",
     buttonEmail: "Enviar um e-mail",
     orWhatsApp: "ou chame no WhatsApp",
   },
   footer: {
-    tagline: "Sites profissionais para qualquer segmento",
+    tagline: "Sites para pequenos negócios · de Minas Gerais para todo o Brasil",
     email: "E-mail",
+    whatsapp: "WhatsApp",
   },
 };
 
@@ -151,11 +186,22 @@ const en: Content = {
   },
   langSwitch: { short: "PT", label: "Ver em português", target: "pt" },
   cta: "Get my website",
+  ctaShort: { whatsapp: "WhatsApp", email: "Email" },
   hero: {
-    eyebrow: "Professional website design",
     title: ["Your customer searched on Google.", "Did they find you or your competitor?"],
-    text: "I build professional websites that build trust, load fast on mobile and turn visitors into customers. For businesses in any industry.",
+    text: "I create websites that earn trust, load fast on mobile and turn visitors into customers. For salons, restaurants, shops, clinics and other local businesses.",
     secondary: "See projects",
+    facts: ["Ready in up to 7 days", "From $290", "See the preview before you pay"],
+    scene: {
+      query: "bakery near me",
+      resultUrl: "fornoegrao.com",
+      resultTitle: "Forno & Grão · Artisan bakery",
+      resultText: "Open now · closes at 7pm · 48 Mill Street",
+      otherTitle: "Another bakery",
+      otherText: "No website · Instagram only",
+      chat: "Hi! I saw your website. Do you still have sourdough today?",
+      chatFrom: "New customer · from the website",
+    },
   },
   why: {
     title: "Instagram alone isn't enough.",
@@ -180,6 +226,7 @@ const en: Content = {
     ],
     visual: {
       query: "artisan bakery near me",
+      resultUrl: "fornoegrao.com",
       resultTitle: "Forno & Grão · Artisan bakery",
       resultText: "Sourdough bread, pastries and specialty coffee.",
       infoTitle: "Studio Lírio",
@@ -196,7 +243,9 @@ const en: Content = {
   projects: {
     title: "Projects",
     text: "Every business has a different audience. That's why every website has its own identity.",
-    note: "Demo websites · click to open",
+    note: "Demo websites I built to show what yours could look like.",
+    swipeHint: "Swipe to see the others",
+    ptOnly: "Site in Portuguese",
     listLabel: "Project list",
     prev: "Previous projects",
     next: "Next projects",
@@ -206,7 +255,7 @@ const en: Content = {
     thumbAlt: (name: string) => `Homepage of the ${name} website`,
     yourBusiness: "Your business here",
     quote: "Get a quote",
-    nextTitle: "Next project",
+    nextTitle: "Yours could be next",
     nextText: "Any industry, anywhere",
   },
   how: {
@@ -233,28 +282,46 @@ const en: Content = {
   },
   guarantee: {
     title: "You see your finished website before you commit.",
-    text: "I build a no-commitment preview of your website. If you don't like it, you don't pay anything.",
+    text: "I build a no-commitment preview of your website. You only pay once you approve it. If you don't like it, you don't pay anything.",
+  },
+  about: {
+    title: "Who builds your website",
+    paragraphs: [
+      "I'm Vitor, from Minas Gerais, Brazil. I've been building websites since 2023 and I now focus on websites for small businesses.",
+      "I do everything myself: I write the copy, design the layout and put the site live. You talk to me directly, in English, on Brazil time (UTC−3).",
+    ],
+    status: "Usually replies quickly",
+    whatsappLabel: "WhatsApp",
+    instagramLabel: "Instagram",
+    emailLabel: "Email",
+    copy: "Copy",
+    copied: "Copied",
   },
   pricing: {
     title: "Pricing",
     text: "Fixed price, no surprises.",
     includes: "What's included",
-    button: "I want this",
+    button: "Choose this plan",
     note: "Doesn't include an online store, booking system, login area or professional photography. If you need any of these, ask for a quote.",
+    guarantee: "You see the preview before you pay anything.",
+    seeAll: "See everything that's included",
+    addonIncludes: "Includes",
+    faqLink: "Questions about payment?",
   },
   faq: {
     title: "Frequently asked questions",
   },
   contact: {
     title: "Ready to be found?",
-    text: "Tell me about your business. I'll build a no-commitment preview.",
+    text: "Email me about your business. I'll reply, ask a few questions, and within 7 days you'll get a no-commitment preview.",
     buttonWhatsApp: "Chat on WhatsApp",
     buttonEmail: "Email me",
     orWhatsApp: "or chat on WhatsApp",
   },
   footer: {
-    tagline: "Professional websites for any industry",
+    tagline: "Websites for small businesses · made in Brazil",
     email: "Email",
+    whatsapp: "WhatsApp",
   },
 };
 

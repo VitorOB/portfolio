@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { owner, showPricing } from "../data/site";
 import { useLang } from "../i18n/lang";
 import { ContactButton } from "../components/ContactButton";
+import { primaryContact } from "../lib/contact";
 
 function LanguageSwitch() {
   const { t, setLang } = useLang();
@@ -11,7 +12,7 @@ function LanguageSwitch() {
     <button
       type="button"
       onClick={() => setLang(target)}
-      className="btn inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-ink/20 px-3 text-sm font-semibold tracking-[0.04em] hover:border-ink"
+      className="btn inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-semibold tracking-[0.04em] text-muted hover:text-ink"
     >
       <span lang={target === "en" ? "en" : "pt-BR"}>
         {short}
@@ -22,7 +23,8 @@ function LanguageSwitch() {
 }
 
 export function Header() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const { channel } = primaryContact(lang);
   // Com a seção de preços escondida (site.ts → showPricing), o item "Preços" some do menu.
   const navItems = t.nav.items.filter((item) => showPricing || item.id !== "precos");
   const [open, setOpen] = useState(false);
@@ -34,6 +36,26 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  // Item do menu da seção que está na tela (aria-current), para quem rola uma página longa.
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id)?.closest("section"))
+      .filter((el): el is HTMLElement => Boolean(el));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const id = navItems.find((item) => e.target.contains(document.getElementById(item.id)))?.id;
+          if (id) setActive(id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -80,7 +102,8 @@ export function Header() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="nav-link inline-flex min-h-11 items-center px-3.5 text-[0.9375rem] text-muted hover:text-ink"
+                  aria-current={active === item.id ? "true" : undefined}
+                  className="nav-link inline-flex min-h-11 items-center px-3.5 text-[0.9375rem] text-muted hover:text-ink aria-[current=true]:text-ink"
                 >
                   {item.label}
                 </a>
@@ -91,11 +114,10 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitch />
-          <div className="hidden sm:block">
-            <ContactButton variant="dark" size="sm">
-              {t.cta}
-            </ContactButton>
-          </div>
+          <ContactButton variant="primary" size="sm" icon className="!px-4 sm:!px-5">
+            <span className="sm:hidden">{t.ctaShort[channel]}</span>
+            <span className="hidden sm:inline">{t.cta}</span>
+          </ContactButton>
           <button
             ref={toggleRef}
             type="button"
@@ -125,8 +147,8 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 sm:hidden">
-            <ContactButton variant="dark" className="w-full">
+          <div className="mt-6">
+            <ContactButton variant="primary" icon className="w-full">
               {t.cta}
             </ContactButton>
           </div>

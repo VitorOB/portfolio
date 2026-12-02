@@ -12,7 +12,6 @@ import { stagger } from "../lib/motion";
 function SearchVisual() {
   const { t } = useLang();
   const v = t.why.visual;
-  const forno = projects.find((p) => p.slug === "forno-e-grao");
   return (
     <div className="flex w-full max-w-[420px] flex-col gap-3">
       <div className="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-[0.9375rem] text-ink shadow-[0_8px_24px_-8px_rgb(0_0_0/0.5)]">
@@ -20,7 +19,7 @@ function SearchVisual() {
         <span className="truncate">{v.query}</span>
       </div>
       <div className="rounded-2xl bg-white p-4 text-ink shadow-[0_8px_24px_-8px_rgb(0_0_0/0.5)]">
-        <p className="truncate text-xs text-muted">{forno?.url.replace("https://", "")}</p>
+        <p className="truncate text-xs text-muted">{v.resultUrl}</p>
         <p className="mt-0.5 font-semibold text-accent">{v.resultTitle}</p>
         <p className="mt-1 text-sm text-muted">{v.resultText}</p>
       </div>

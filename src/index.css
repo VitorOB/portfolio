@@ -164,6 +164,11 @@
       color 200ms ease;
   }
 
+  .nav-link[aria-current="true"] {
+    background-size: calc(100% - 1.75rem) 1px;
+    background-position: 0.875rem calc(100% - 0.55rem);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover {
       background-size: calc(100% - 1.75rem) 1px;

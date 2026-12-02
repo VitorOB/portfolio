@@ -16,7 +16,7 @@ export function Faq() {
         <SectionHeading id="duvidas" title={t.faq.title} />
         <InView className="rv border-b border-line">
           {faq.map((item, i) => (
-            <details key={i} name="faq" className="faq-item group border-t border-line">
+            <details key={i} id={item.id} name="faq" className="faq-item group border-t border-line">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
                 <span className="h3 text-[1.25rem] md:text-[1.5rem]">{item.question[lang]}</span>
                 <span
