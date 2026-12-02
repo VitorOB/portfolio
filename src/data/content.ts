@@ -127,7 +127,7 @@ const pt = {
   about: {
     title: "Quem faz o seu site",
     paragraphs: [
-      "Sou o Vitor, de Minas Gerais. Desenvolvo sites desde 2023 e hoje me dedico a criar sites para pequenos negócios de todo o Brasil.",
+      "Sou o Vitor, de Minas Gerais. Desenvolvo sites desde 2023 e hoje me dedico a criar sites que trazem clientes para negócios de todo o Brasil.",
       "Eu mesmo faço tudo: escrevo os textos, monto o layout e coloco o site no ar. Você fala direto comigo, sem intermediário.",
     ],
     status: "Costuma responder rápido",
@@ -159,7 +159,7 @@ const pt = {
     orWhatsApp: "ou chame no WhatsApp",
   },
   footer: {
-    tagline: "Sites para pequenos negócios · de Minas Gerais para todo o Brasil",
+    tagline: "Sites profissionais · de Minas Gerais para todo o Brasil",
     email: "E-mail",
     whatsapp: "WhatsApp",
   },
@@ -287,7 +287,7 @@ const en: Content = {
   about: {
     title: "Who builds your website",
     paragraphs: [
-      "I'm Vitor, from Minas Gerais, Brazil. I've been building websites since 2023 and I now focus on websites for small businesses.",
+      "I'm Vitor, from Minas Gerais, Brazil. I've been building websites since 2023 and I now focus on websites that bring in customers.",
       "I do everything myself: I write the copy, design the layout and put the site live. You talk to me directly, in English, on Brazil time (UTC−3).",
     ],
     status: "Usually replies quickly",
@@ -319,7 +319,7 @@ const en: Content = {
     orWhatsApp: "or chat on WhatsApp",
   },
   footer: {
-    tagline: "Websites for small businesses · made in Brazil",
+    tagline: "Professional websites · made in Brazil",
     email: "Email",
     whatsapp: "WhatsApp",
   },
